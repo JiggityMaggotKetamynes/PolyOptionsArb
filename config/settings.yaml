@@ -1,0 +1,69 @@
+# Configuration settings for the arbitrage system
+
+# API Keys (fill these in with your actual credentials)
+polymarket:
+  api_key: "YOUR_POLYMARKET_API_KEY"
+  private_key: "YOUR_ETH_PRIVATE_KEY"
+  chain_id: 137  # 137=Polygon mainnet, 80001=Mumbai testnet
+
+alpaca:
+  api_key: "YOUR_ALPACA_API_KEY"
+  api_secret: "YOUR_ALPACA_API_SECRET"
+  use_paper: true  # Set to false for live trading
+
+polygon_io:
+  api_key: "YOUR_POLYGON_IO_KEY"  # Optional: for better options data
+
+# Trading Parameters
+trading:
+  max_capital: 10000  # Maximum total capital to deploy
+  max_position_pct: 0.25  # Maximum 25% of capital per trade
+  min_expected_profit_pct: 0.05  # Minimum 5% expected return
+  max_slippage_pct: 0.02  # Maximum 2% slippage tolerance
+  
+# Arbitrage Detection
+detection:
+  min_profit_threshold: 0.05  # Minimum $0.05 profit per unit
+  min_confidence: 0.7  # Minimum confidence score (0-1)
+  max_spread_width_pct: 0.10  # Maximum 10% width for spreads
+
+# Costs
+costs:
+  polymarket_fee_rate: 0.02  # 2% trading fee
+  polymarket_gas_fee: 5.00  # Average gas fee in USD
+  options_commission_per_contract: 0.65
+  options_min_commission: 1.00
+  options_regulatory_fee_rate: 0.0000278
+
+# Slippage Models
+slippage:
+  polymarket_liquidity_impact_factor: 0.001  # Impact per $1000
+  options_spread_capture_rate: 0.5  # Pay 50% of bid-ask spread
+
+# Risk Management
+risk:
+  max_concurrent_positions: 5
+  stop_loss_pct: 0.15  # 15% stop loss
+  max_daily_loss: 500  # Maximum $500 daily loss
+  
+# Monitored Markets
+markets:
+  tickers:
+    - SPY
+    - QQQ
+    - AAPL
+    - TSLA
+    - NVDA
+  
+  # Only look at contracts expiring within this window
+  expiration_window_days: 1
+  
+  # Refresh interval in seconds
+  refresh_interval: 60
+
+# Logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: data/logs/arblogic.log
+  max_size_mb: 100
+  backup_count: 5
